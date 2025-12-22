@@ -16,7 +16,7 @@ read_input :: proc(path: string) -> (input: string, success: bool) {
 	return strings.clone(string(data)), true
 }
 
-main :: proc() {
+part_1 :: proc() {
 	input, ok := read_input("../input")
 	if !ok {
 		return
@@ -35,5 +35,41 @@ main :: proc() {
 	}
 
 	fmt.println("final floor =", floor)
+}
+
+part_2 :: proc() {
+	input, ok := read_input("../input")
+	if !ok {
+		return
+	}
+	defer delete(input)
+
+	floor := 0
+	found := false
+	basement_position: int = ---
+
+
+	for c, idx in input {
+		switch c {
+		case '(':
+			floor += 1
+		case ')':
+			floor -= 1
+		}
+		if floor == -1 {
+			basement_position = idx + 1
+			found = true
+			break
+		}
+	}
+
+	if found {
+		fmt.println("enters basement first at position", basement_position)
+	}
+}
+
+main :: proc() {
+	part_1()
+	part_2()
 }
 
