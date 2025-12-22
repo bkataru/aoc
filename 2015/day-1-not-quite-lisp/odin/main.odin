@@ -13,7 +13,7 @@ read_input :: proc(path: string) -> (input: string, success: bool) {
 	}
 	defer delete(data)
 
-	return string(data), true
+	return strings.clone(string(data)), true
 }
 
 main :: proc() {
@@ -23,7 +23,17 @@ main :: proc() {
 	}
 	defer delete(input)
 
-	content := string(data)
-	fmt.println(content)
+	floor := 0
+
+	for c in input {
+		switch c {
+		case '(':
+			floor += 1
+		case ')':
+			floor -= 1
+		}
+	}
+
+	fmt.println("final floor =", floor)
 }
 
