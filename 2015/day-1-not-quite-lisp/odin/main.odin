@@ -3,7 +3,6 @@ package main
 import "core:fmt"
 import "core:os"
 import "core:strings"
-import "vendor:stb/truetype"
 
 read_input :: proc(path: string) -> (input: string, success: bool) {
 	data, ok := os.read_entire_file(path)

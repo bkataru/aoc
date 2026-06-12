@@ -1,0 +1,17 @@
+# OS-generated files
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# Local build output
+target/
+build/
+dist/
+*.exe
+*.out
+
+# Logs and scratch files
+*.log
+*.tmp
+*.bak
